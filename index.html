@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IT Specialist – Mabast Omer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+   :root {
+  --bg-color: #0a0a0a;
+  --bg-gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  --text-color: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-hover: rgba(255, 255, 255, 0.06);
+  --border-color: rgba(0, 255, 255, 0.2);
+  --accent: #00ffff;
+  --accent-glow: rgba(0, 255, 255, 0.3);
+  --particle-color: #00ffff;
+  --shadow: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  --bg-color: #f8f9fa;
+  --bg-gradient: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  --text-color: #1a1a1a;
+  --text-secondary: rgba(0, 0, 0, 0.6);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-hover: rgba(255, 255, 255, 1);
+  --border-color: rgba(0, 0, 0, 0.1);
+  --accent: #000000;
+  --accent-glow: rgba(0, 0, 0, 0.2);
+  --particle-color: #000000;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-color);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #particles-js.loaded {
+      opacity: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 5rem 1rem 3rem;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-card {
+      max-width: 650px;
+      margin: auto;
+      padding: 3rem 2.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px var(--shadow),
+                  0 0 0 1px var(--border-color);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+      transition: left 0.7s;
+    }
+
+    .profile-card:hover::before {
+      left: 100%;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 70px var(--shadow),
+                  0 0 0 1px var(--accent);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      box-shadow: 0 0 30px var(--accent-glow);
+      transition: all 0.4s ease;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .avatar-wrapper:hover .avatar {
+      transform: scale(1.05);
+      box-shadow: 0 0 50px var(--accent-glow);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--text-color) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .details {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .details p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
+    }
+
+    .details p:hover {
+      color: var(--text-color);
+    }
+
+    .details i {
+      color: var(--accent);
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .controls {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .controls button {
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: var(--bg-color);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 15px var(--accent-glow);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .controls button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px var(--accent-glow);
+    }
+
+    .controls button:active {
+      transform: translateY(0);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 4rem auto;
+      padding: 0 1.5rem;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      border-left: 5px solid var(--accent);
+      padding-left: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.5s ease;
+    }
+
+    section:hover .section-title::after {
+      width: 100%;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      padding: 2rem;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+    }
+
+    .about-text:hover {
+      background: var(--card-hover);
+      transform: translateX(10px);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .skill {
+      background: var(--card-bg);
+      color: var(--text-color);
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.4s ease;
+      z-index: -1;
+    }
+
+    .skill:hover::before {
+      width: 100%;
+    }
+
+    .skill:hover {
+      color: var(--bg-color);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px var(--accent-glow);
+      border-color: var(--accent);
+    }
+
+    .skill i {
+      color: var(--accent);
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .skill:hover i {
+      color: var(--bg-color);
+      transform: rotate(360deg);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px var(--shadow);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px solid var(--border-color);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--accent-glow), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .contact-item {
+      padding: 1.5rem;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-item:hover {
+      background: var(--card-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .contact-item i {
+      color: var(--accent);
+      font-size: 1.5rem;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .contact-item a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-item:hover a {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+      margin-top: 4rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 3rem 1rem 2rem;
+      }
+
+      .profile-card {
+        padding: 2rem 1.5rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .contact {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div id="particles-js"></div>
+
+  <div class="content-wrapper">
+    <header>
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img src="assets/profile.jpg" alt="Hiwa Ahmed" class="avatar" />
+        </div>
+        <h1 id="title">IT Specialist</h1>
+        <p class="subtitle" id="subtitle">Welcome to my personal portfolio</p>
+        <div class="details">
+          <p><i class="fas fa-user"></i> <span>Mabast Omer</span></p>
+          <p><i class="fas fa-map-marker-alt"></i> <span>Kalar, Kurdistan</span></p>
+          <p><i class="fas fa-briefcase"></i> <span>8+ years in IT infrastructure, Programming & Network / system admin</span></p>
+        </div>
+        <div class="controls">
+          <button onclick="toggleTheme()">
+            <i class="fas fa-moon"></i> <span id="theme-btn-text">Light Mode</span>
+          </button>
+          <button onclick="toggleLanguage()">
+            <i class="fas fa-globe"></i> <span id="lang-btn-text">کوردی</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title" id="about-title">👤 About Me</h2>
+      <p class="about-text" id="about-text">
+        Hello! My name is Mabast Omer, an experienced IT Specialist with deep expertise in Programming, Databse, and Network infrastructure. I thrive on solving complex problems and implementing secure, scalable systems.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title" id="skills-title">🛠️ Skills</h2>
+      <div class="skills">
+   <div class="skill"><i class="fas fa-network-wired"></i> Networking</div>
+<div class="skill"><i class="fas fa-lock"></i> Security</div>
+<div class="skill"><i class="fas fa-microchip"></i> Software - Hardware</div>
+<div class="skill"><i class="fab fa-windows"></i> Windows - Linux</div>
+<div class="skill"><i class="fas fa-pencil-ruler"></i> UI/UX</div>
+<div class="skill"><i class="fas fa-code"></i> Programming</div>
+<div class="skill"><i class="fas fa-user-tie"></i> Consultant</div>
+<div class="skill"><i class="fas fa-cloud"></i> Cloud Storage</div>
+<div class="skill"><i class="fas fa-database"></i> Database Management</div>
+<div class="skill"><i class="fas fa-mobile-alt"></i> Mobile Apps</div>
+
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" id="portfolio-title">🖼️ Projects</h2>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="assets/p1.jpg" alt="Project 1" />
+        </div>
+        <div class="gallery-item">
+          <img src="assets/p2.jpg" alt="Project 2" />
+        </div>
+        <div class="gallery-item">
+          <img src="assets/p3.png" alt="Project 3" />
+        </div>
+        <div class="gallery-item">
+          <img src="assets/p4.jpg" alt="Project 4" />
+        </div>
+         <div class="gallery-item">
+          <img src="assets/p5.webp" alt="Project 4" />
+        </div>
+         <div class="gallery-item">
+          <img src="assets/p6.webp" alt="Project 4" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">📬 Contact</h2>
+      <div class="contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:mabast.solaey@gmail.com">Mabast@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+9647701264886">+964 770 126 4886</a>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-linkedin"></i>
+          <a href="https://linkedin.com/in/mabast-omer-375509203" target="_blank">linkedin.com/in/mabast-omer-375509203</a>
+        </div>
+        
+      </div>
+    </section>
+
+  <footer>
+  © <span id="year"></span> Mabast Omer — All rights reserved.
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    let currentTheme = 'dark';
+    let currentLang = 'en';
+    let particlesInitialized = false;
+
+    function getParticlesConfig() {
+      const color = currentTheme === 'dark' ? '#00ffff' : '#000000';
+      return {
+        particles: {
+          number: {
+            value: 80,
+            density: { enable: true, value_area: 800 }
+          },
+          color: {
+            value: color
+          },
+          shape: { type: 'circle' },
+          opacity: {
+            value: 0.5,
+            random: true,
+            anim: { enable: true, speed: 1, opacity_min: 0.1, sync: false }
+          },
+          size: {
+            value: 3,
+            random: true,
+            anim: { enable: true, speed: 2, size_min: 0.1, sync: false }
+          },
+          line_linked: {
+            enable: true,
+            distance: 150,
+            color: color,
+            opacity: 0.4,
+            width: 1
+          },
+          move: {
+            enable: true,
+            speed: 2,
+            direction: 'none',
+            random: false,
+            straight: false,
+            out_mode: 'out',
+            bounce: false
+          }
+        },
+        interactivity: {
+          detect_on: 'canvas',
+          events: {
+            onhover: { enable: true, mode: 'grab' },
+            onclick: { enable: true, mode: 'push' },
+            resize: true
+          },
+          modes: {
+            grab: { 
+              distance: 200, 
+              line_linked: { opacity: 0.8 } 
+            },
+            push: { particles_nb: 4 }
+          }
+        },
+        retina_detect: true
+      };
+    }
+
+    function initParticles() {
+      if (!particlesInitialized) {
+        particlesJS('particles-js', getParticlesConfig());
+        particlesInitialized = true;
+        setTimeout(() => {
+          document.getElementById('particles-js').classList.add('loaded');
+        }, 100);
+      }
+    }
+
+    function updateParticlesColor() {
+      const color = currentTheme === 'dark' ? '#00ffff' : '#000000';
+      
+      if (window.pJSDom && window.pJSDom.length > 0) {
+        const pJS = window.pJSDom[0].pJS;
+        pJS.particles.color.value = color;
+        pJS.particles.line_linked.color = color;
+        
+        pJS.particles.array.forEach(particle => {
+          particle.color.value = color;
+        });
+      }
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', currentTheme);
+      
+      const themeText = document.getElementById('theme-btn-text');
+      themeText.textContent = currentTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+      
+      // Reinitialize particles with new color
+      if (window.pJSDom && window.pJSDom.length > 0) {
+        window.pJSDom[0].pJS.fn.vendors.destroypJS();
+        window.pJSDom = [];
+      }
+      particlesInitialized = false;
+      initParticles();
+    }
+
+    const content = {
+      en: {
+        title: "IT Specialist",
+        subtitle: "Welcome to my personal portfolio",
+        aboutTitle: "👤 About Me",
+        aboutText: "Hello! My name is Mabast Omer, an experienced IT Specialist with deep expertise in Progarmming, Database, and Network infrastructure. I thrive on solving complex problems and implementing secure, scalable systems.",
+        skillsTitle: "🛠️ Skills",
+        portfolioTitle: "🖼️ Projects",
+        langBtn: "کوردی"
+      },
+      ku: {
+        title: "ئەندازیاری تەکنۆلۆژیای زانیاری",
+        subtitle: "بەخێربێن بۆ پورتفۆلیۆی تایبەتی من",
+        aboutTitle: "👤 دەربارەی من",
+        aboutText: "سڵاو ، من ناوم مەبەست عمرە ، کەسێکی پێشکەوتووی بواری تەکنۆلۆژیای زانیارم کە کار لە دروستکردنی پرۆگرام و سیستەمی داتابەیس دەکەم ،هەروەها بڕوانامە و زانیاری تەواوم هەیە لە دانان و دیزاین و چاک کردنی تۆڕەکانی کۆمپویتەر و چاک کردنی ئینتەرنێت.",
+        skillsTitle: "🛠️ شارەزاییەکان",
+        portfolioTitle: "🖼️ کارەکانم",
+        langBtn: "English"
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ku' : 'en';
+      const c = content[currentLang];
+      
+      document.getElementById('title').textContent = c.title;
+      document.getElementById('subtitle').textContent = c.subtitle;
+      document.getElementById('about-title').textContent = c.aboutTitle;
+      document.getElementById('about-text').textContent = c.aboutText;
+      document.getElementById('skills-title').textContent = c.skillsTitle;
+      document.getElementById('portfolio-title').textContent = c.portfolioTitle;
+      document.getElementById('lang-btn-text').textContent = c.langBtn;
+    }
+
+    // Initialize particles when page loads
+    window.addEventListener('load', initParticles);
+  </script>
+</body>
+</html>
